@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>谨呈椿笑</title>
+  <style>
+    :root {
+      --bg1: #fff7fa;
+      --bg2: #fdeef3;
+      --card: rgba(255, 255, 255, 0.86);
+      --text: #4a3a40;
+      --muted: #8a6f78;
+      --line: rgba(180, 120, 140, 0.18);
+      --accent: #d98fa8;
+      --accent-dark: #b56b85;
+      --warm: #f2b8c6;
+      --shadow: 0 18px 50px rgba(160, 90, 120, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(242, 184, 198, 0.34), transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(217, 143, 168, 0.22), transparent 34%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      line-height: 1.75;
+    }
+
+    /* 首屏边界提示 */
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(242, 184, 198, 0.4), transparent 36%),
+        linear-gradient(135deg, #fff7fa, #fbe9f0);
+    }
+
+    .gate.hidden { display: none; }
+
+    .gate-card {
+      width: min(680px, 100%);
+      padding: 34px 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .gate-card h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      color: #5a3f49;
+    }
+
+    .gate-card p {
+      margin: 10px 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .gate-card ul {
+      margin: 14px 0 18px;
+      padding-left: 1.2em;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .gate-card li { margin: 7px 0; }
+
+    .gate-count {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: var(--accent-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      background: var(--accent-dark);
+      color: #fff;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      box-shadow: 0 8px 20px rgba(181, 107, 133, 0.24);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: #a45d77;
+      box-shadow: 0 10px 24px rgba(181, 107, 133, 0.3);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    /* 页面主体 */
+    .page {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0 40px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 34px 16px 20px;
+    }
+
+    .hero-kicker {
+      margin: 0 0 14px;
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 8vw, 5.2rem);
+      line-height: 1.15;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      color: #5a3f49;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .hero-sub {
+      margin: 18px auto 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .soft-line {
+      width: 72px;
+      height: 2px;
+      margin: 28px auto 0;
+      background: linear-gradient(90deg, transparent, var(--warm), transparent);
+      border-radius: 999px;
+    }
+
+    .card {
+      margin-top: 22px;
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      color: #5a3f49;
+    }
+
+    .card p {
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    /* 留言墙 */
+    .message-area {
+      margin-top: 18px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 112px;
+      resize: vertical;
+      padding: 16px 18px;
+      border: 1px solid rgba(180, 120, 140, 0.24);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    textarea:focus {
+      border-color: rgba(181, 107, 133, 0.55);
+      box-shadow: 0 0 0 4px rgba(217, 143, 168, 0.16);
+    }
+
+    textarea::placeholder { color: #b39aa3; }
+
+    .message-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .message-result {
+      display: none;
+      margin-top: 18px;
+      padding: 20px 18px;
+      text-align: center;
+      background: rgba(217, 143, 168, 0.12);
+      border: 1px solid rgba(217, 143, 168, 0.28);
+      border-radius: 18px;
+    }
+
+    .message-result.show { display: block; }
+
+    .message-result strong {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #8b5268;
+      letter-spacing: 0.02em;
+    }
+
+    .message-result span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* 本机留言记录 */
+    .my-notes {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--line);
+    }
+
+    .my-notes[hidden] { display: none; }
+
+    .my-notes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .link-btn {
+      border: 0;
+      padding: 4px 2px;
+      background: none;
+      color: var(--accent-dark);
+      font-size: 0.84rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .my-notes ul {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+    }
+
+    .my-notes li {
+      padding: 10px 0;
+      border-top: 1px dashed rgba(180, 120, 140, 0.22);
+      color: #5a4a51;
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+
+    .my-notes li:first-child { border-top: 0; }
+
+    .my-notes li small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* 支持语句 */
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .quote {
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid var(--line);
+      color: #5a4a51;
+      font-size: 0.98rem;
+    }
+
+    .quote small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* 列表 */
+    .plain-list {
+      margin: 14px 0 0;
+      padding-left: 1.2em;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .plain-list li { margin: 7px 0; }
+
+    .help-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(242, 184, 198, 0.16);
+      border: 1px solid rgba(242, 184, 198, 0.32);
+      color: #6f5560;
+      font-size: 0.94rem;
+    }
+
+    .privacy {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px dashed rgba(180, 120, 140, 0.28);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 26px 10px 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer .maintainers {
+      color: #5a4a51;
+      font-size: 0.94rem;
+      letter-spacing: 0.03em;
+    }
+
+    footer .disclaimer {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #a18791;
+    }
+
+    @media (max-width: 720px) {
+      .page { padding-top: 34px; }
+      .gate-card { padding: 26px 20px; }
+      .card { padding: 22px 18px; }
+      .quotes { grid-template-columns: 1fr; }
+      .hero h1 { letter-spacing: 0.08em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 首屏边界提示：10秒，可跳过 -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <h2 id="gateTitle">进入后，请遵守以下规则</h2>
+      <p>由Karl自发做的小页面，仅允许在我们班内流传。</p>
+      <ul>
+        <li>请不要截图、转发或发到班外。</li>
+        <li>这里不讨论原因，不贴标签，不替椿笑做决定。</li>
+        <li>如果发现内容越界，请告诉我们，我们会协助删除。</li>
+        <li>本页不是心理治疗，也不替代专业帮助。</li>
+      </ul>
+      <p>我们坚持：不催、不追问、不要求回应。</p>
+      <div class="gate-count" id="gateCount">请阅读以上说明：剩余 10 秒</div>
+      <div class="gate-actions">
+        <button type="button" class="btn" id="enterBtn">我明白，进入</button>
+        <span class="hint">允许提前进入。</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <p class="hero-kicker">A page for Cheng</p>
+      <h1>谨呈椿笑</h1>
+      <p class="hero-sub">椿笑，按你的节奏。</p>
+      <div class="soft-line" aria-hidden="true"></div>
+    </header>
+
+    <section class="card" aria-labelledby="messageTitle">
+      <h2 id="messageTitle">留一句话</h2>
+      <p>写下你想说的一句话，让它停在这一页。</p>
+
+      <div class="message-area">
+        <textarea
+          id="messageInput"
+          maxlength="80"
+          placeholder="想对椿笑说的一句话"
+          aria-label="想对椿笑说的一句话"
+        ></textarea>
+
+        <div class="message-actions">
+          <button type="button" class="btn" id="writeBtn">写下</button>
+          <span class="hint">请不要超过 80 字。</span>
+        </div>
+
+        <div class="message-result" id="messageResult" aria-live="polite">
+          <strong>祝福已写下，椿笑，一切都会好起来的。</strong>
+          <span>慢慢来，先过好每一天。</span>
+        </div>
+
+        <!-- 本机留言记录：只写进访问者自己的浏览器，不上传 -->
+        <div class="my-notes" id="myNotes" hidden>
+          <div class="my-notes-head">
+            <span id="myNotesCount">你在本机写下了 0 条</span>
+            <button type="button" class="link-btn" id="clearNotesBtn">清空</button>
+          </div>
+          <ul id="myNotesList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="quotesTitle">
+      <h2 id="quotesTitle">想对你说</h2>
+      <div class="quotes">
+        <div class="quote">
+          All izz well
+          <small>一切安好。</small>
+        </div>
+        <div class="quote">
+          一切都会过去的
+          <small>过好每一天。</small>
+        </div>
+        <div class="quote">
+          你按你的节奏
+          <small>不用赶上谁，也不用证明什么。</small>
+        </div>
+        <div class="quote">
+          想说话时有人在
+          <small>不想说也没关系。</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="whatCanWeDoTitle">
+      <h2 id="whatCanWeDoTitle">我们能做的</h2>
+      <ul class="plain-list">
+        <li>不追问原因，不围观，不传话。</li>
+        <li>联系时给她拒绝的空间，尊重她暂时不回消息。</li>
+        <li>不在群里公开讨论她的情况，不把她当话题。</li>
+        <li>如果她表达出明显的危险信号，及时告诉班主任或心理老师。</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">需要帮助时</h2>
+      <p>本页不是求助渠道。如果她感到撑不住，请你帮忙寻找信任的成年人。</p>
+      <div class="help-box">
+        <div>学校心理老师 / 班主任：请直接联系。</div>
+        <div>心理援助热线：12356（以开通情况为准）。</div>
+        <div>紧急情况：请拨 120 或 110。</div>
+      </div>
+    </section>
+
+    <section class="privacy" aria-labelledby="privacyTitle">
+      <h2 id="privacyTitle" style="font-size:1rem; margin:0 0 8px;">隐私与边界</h2>
+      <p style="margin:0;">本页仅作班级内低压力支持，不公开她的情况。请不要截图、转发或发到班外。留言只保存在你自己的浏览器里，不会上传到服务器，也不会被其他人看到。</p>
+    </section>
+
+    <footer>
+      <div class="maintainers">由 Jej111、Karl共同维护</div>
+      <div class="disclaimer">本页由Karl自发制作，不是专业心理服务，不替代心理咨询或医疗帮助。</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      /* ========== 首屏边界提示 ========== */
+      var gate = document.getElementById('gate');
+      var gateCount = document.getElementById('gateCount');
+      var enterBtn = document.getElementById('enterBtn');
+      var remain = 10;
+      var timer = null;
+
+      function enterPage() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        gate.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.body.style.overflow = 'hidden';
+      gateCount.textContent = '请阅读以上说明：剩余 ' + remain + ' 秒';
+
+      timer = setInterval(function () {
+        remain -= 1;
+        if (remain > 0) {
+          gateCount.textContent = '请阅读以上说明：剩余 ' + remain + ' 秒';
+        } else {
+          gateCount.textContent = '可以进入了。';
+          clearInterval(timer);
+          timer = null;
+        }
+      }, 1000);
+
+      enterBtn.addEventListener('click', enterPage);
+
+      /* ========== 留言：只存在访问者本机的 localStorage ========== */
+      var STORAGE_KEY = 'chengxiaonote.messages.v1';
+      var MAX_NOTES = 20;
+
+      var input = document.getElementById('messageInput');
+      var writeBtn = document.getElementById('writeBtn');
+      var result = document.getElementById('messageResult');
+      var notesBox = document.getElementById('myNotes');
+      var notesList = document.getElementById('myNotesList');
+      var notesCount = document.getElementById('myNotesCount');
+      var clearBtn = document.getElementById('clearNotesBtn');
+
+      function loadNotes() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var arr = JSON.parse(raw);
+          if (!Array.isArray(arr)) return [];
+          return arr.filter(function (n) {
+            return n && typeof n.t === 'string' && n.t.trim();
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_NOTES)));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function formatTime(ts) {
+        if (!ts) return '';
+        try {
+          return new Date(ts).toLocaleString('zh-CN', {
+            month: 'numeric',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function renderNotes() {
+        var notes = loadNotes();
+
+        notesList.innerHTML = '';
+        notesCount.textContent = '你在本机写下了 ' + notes.length + ' 条';
+
+        if (!notes.length) {
+          notesBox.hidden = true;
+          return;
+        }
+
+        notesBox.hidden = false;
+
+        notes.forEach(function (n) {
+          var li = document.createElement('li');
+          li.textContent = n.t;
+
+          var small = document.createElement('small');
+          small.textContent = formatTime(n.ts);
+          li.appendChild(small);
+
+          notesList.appendChild(li);
+        });
+      }
+
+      writeBtn.addEventListener('click', function () {
+        var text = input.value.trim();
+
+        if (!text) {
+          input.focus();
+          input.placeholder = '先写一句想说的话吧。';
+          return;
+        }
+
+        var notes = loadNotes();
+        notes.unshift({ t: text.slice(0, 300), ts: Date.now() });
+
+        var ok = saveNotes(notes);
+        renderNotes();
+
+        result.classList.add('show');
+        if (!ok) {
+          result.querySelector('span').textContent =
+            '这台设备的浏览器不允许保存，这句话只在本次打开期间显示。';
+        } else {
+          result.querySelector('span').textContent = '慢慢来，先过好每一天。';
+        }
+
+        input.value = '';
+        input.placeholder = '想对椿笑的一句话（不必解释，不必催她）';
+      });
+
+      clearBtn.addEventListener('click', function () {
+        if (!window.confirm('清空你在这台设备上写下的所有留言？此操作不可撤销。')) return;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        renderNotes();
+      });
+
+      renderNotes();
+    })();
+  </script>
+</body>
+</html>
+
